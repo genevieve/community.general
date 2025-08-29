@@ -21,6 +21,15 @@
     name: "{{ gitlab_project_name }}"
     state: present
 
+- name: Create {{ gitlab_project_name }} (check mode)
+  check_mode: true
+  gitlab_project:
+    server_url: "{{ gitlab_host }}"
+    validate_certs: false
+    login_token: "{{ gitlab_login_token }}"
+    name: "{{ gitlab_project_name }}"
+    state: present
+
 - name: Cleanup GitLab runner
   gitlab_runner:
     server_url: "{{ gitlab_host }}"
